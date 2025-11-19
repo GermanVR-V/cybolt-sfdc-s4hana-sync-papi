@@ -1,0 +1,55 @@
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="sync-salesforce-orchestrator"
+		doc:id="140c1065-cde5-4c06-bc00-73c4dbc2fd23">
+		<set-variable value="Ready To Sync" doc:name="Set Status" doc:id="afe34492-4725-45d0-b309-66fdd9b5c2aa" variableName="status"/>
+		<flow-ref name="get-salesforce-opportunities-to-sync-client"
+			doc:name="get-salesforce-opportunities-to-sync-client"
+			doc:id="83cf335c-ce83-458f-8b7d-3f7206519c90" />
+		<foreach doc:name="For Each"
+			doc:id="e4e1a81d-f690-4458-923b-88b83b5f3f31" collection="#[payload]">
+			<set-variable value="#[payload.id]"
+				doc:name="save opportunitty Id"
+				doc:id="e33e4406-4676-40db-b1f1-a096e5f624e9"
+				variableName="recordId" />
+			<try doc:name="Try" doc:id="a22865f9-e627-4477-b71b-8656f17582f9">
+				<flow-ref doc:name="create-4shana-salesorder-client"
+					doc:id="0e40af36-47d0-4c4c-860c-a8e4bb34b927"
+					name="create-4shana-salesorder-client" />
+				<set-variable value="true" doc:name="is success"
+					doc:id="1d318df6-653c-4d27-8fc5-82ac322338df"
+					variableName="success" />
+				<error-handler>
+					<on-error-continue enableNotifications="true"
+						logException="true" doc:name="On Error Continue"
+						doc:id="211b575f-32e2-4fcf-bb31-93fade0487fb">
+						<set-variable value="false" doc:name="not success"
+							doc:id="23d1a176-c1ce-447b-9032-def67b1ebb87"
+							variableName="success" />
+						<logger level="INFO" doc:name="Fail"
+							doc:id="f8b642f7-2068-4bf1-8400-0b20e664ebb8"
+							message="Algo fallo intentando crear la orden de venta:  #[error.description]" />
+					</on-error-continue>
+				</error-handler>
+			</try>
+			<ee:transform doc:name="Set Status"
+				doc:id="b135cfa5-eddf-4fc4-8850-7f0639c539ae">
+				<ee:message>
+					<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	integration_status: if(vars.success)  "Synced" else  "Failed"
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+			<flow-ref doc:name="update-salesforce-opportunity-client"
+				doc:id="59545108-8512-405a-90bb-9d3f65b68777"
+				name="update-salesforce-opportunity-client" />
+		</foreach>
+	</sub-flow>
+</mule>

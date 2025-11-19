@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0          http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0          http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.cybolt</groupId>
-	<artifactId>cybolt-plataforma-layer</artifactId>
+	<artifactId>cybolt-sfdc-s4hana-sync-papi</artifactId>
 	<version>1.0.0</version>
 	<packaging>mule-application</packaging>
 
-	<name>CYBOLT PLATFORM LAYER API</name>
+	<name>cybolt-sfdc-s4hana-sync-papi</name>
 	<!-- 
 		estructura: cybolt-{plataform}-{layer}
 		platforms: Plataforma a la que se conectara: Salesforce, Sap, Etc
@@ -37,6 +35,9 @@
 				<artifactId>mule-maven-plugin</artifactId>
 				<version>${mule.maven.plugin.version}</version>
 				<extensions>true</extensions>
+				<configuration>
+					<classifier>mule-application</classifier>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
@@ -64,6 +65,18 @@
 			<groupId>org.mule.connectors</groupId>
 			<artifactId>mule-http-connector</artifactId>
 			<version>1.11.0</version>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+		<dependency>
+			<groupId>ae57913c-59ed-4d18-bab6-66d9b5f4dede</groupId>
+			<artifactId>mule-plugin-cybolt-salesforce-sapi</artifactId>
+			<version>1.0.4</version>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+		<dependency>
+			<groupId>ae57913c-59ed-4d18-bab6-66d9b5f4dede</groupId>
+			<artifactId>mule-plugin-cybolt-sap-s4hana-sapi</artifactId>
+			<version>1.0.0</version>
 			<classifier>mule-plugin</classifier>
 		</dependency>
 	</dependencies>

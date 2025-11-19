@@ -1,0 +1,39 @@
+<mule
+	xmlns:cybolt-salesforce-sapi="http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:logger="http://www.mulesoft.org/schema/mule/logger"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/logger http://www.mulesoft.org/schema/mule/logger/current/mule-logger.xsd
+http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi/current/mule-cybolt-salesforce-sapi.xsd">
+	<sub-flow name="get-salesforce-opportunities-to-sync-client">
+		<cybolt-salesforce-sapi:get-opportunities
+			doc:name="Get opportunities"
+			doc:id="3da7cd4a-583f-4e79-b302-80531d98de2d"
+			config-ref="Cybolt_Salesforce_SAPI_Config" status="#[vars.status]" />
+		<logger level="INFO" message="Client subflow invoked" />
+	</sub-flow>
+	<sub-flow name="create-salesforce-invoice-client"
+		doc:id="f1a5e557-1fa0-451a-b396-a7340d42d421">
+		<cybolt-salesforce-sapi:create-invoice
+			doc:name="Create invoice"
+			doc:id="75149997-18ba-47fe-b9e0-35dfdec0e755"
+			config-ref="Cybolt_Salesforce_SAPI_Config" />
+		<logger level="INFO" doc:name="Logger"
+			doc:id="15135025-5f22-4313-9c3c-1b38560a3a17"
+			message="Client subflow invoked" />
+	</sub-flow>
+	<sub-flow name="update-salesforce-opportunity-client"
+		doc:id="62791a06-3bc7-4efa-8e77-b2f8fda85ce3">
+		<cybolt-salesforce-sapi:update-opportunity-by-record-id
+			doc:name="Update opportunity by record id"
+			doc:id="2fa549e6-8fa1-45dd-87a7-8ec3cf0c666f"
+			config-ref="Cybolt_Salesforce_SAPI_Config"
+			record-id="#[vars.recordId]" />
+		<logger level="INFO" doc:name="Logger"
+			doc:id="02754fe4-c785-46df-aa81-95101597ad5e"
+			message="Client subflow invoked" />
+	</sub-flow>
+</mule>

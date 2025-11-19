@@ -1,8 +1,37 @@
-<mule xmlns="http://www.mulesoft.org/schema/mule/core"
-      xmlns:api="http://www.mulesoft.org/schema/mule/api"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="
-        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-        http://www.mulesoft.org/schema/mule/api http://www.mulesoft.org/schema/mule/api/current/mule-api.xsd">
-  <api:router raml="exchange-module:api.raml"/>
+<mule xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<!-- [STUDIO:"sync-opportunities-to-sap"]<flow name="sync-opportunities-to-sap"
+		doc:id="c9d21eca-0fac-4f77-99b1-e0fd301805f6">
+		<scheduler doc:name="Scheduler"
+			doc:id="7026345a-3cd9-4759-9ef6-d37165cc568e">
+			<scheduling-strategy>
+				<fixed-frequency timeUnit="DAYS"/>
+			</scheduling-strategy>
+		</scheduler>
+		<logger level="INFO" doc:name="Logger"
+			doc:id="f86f1a04-a128-4b02-b664-f03f0b592ac1" />
+		<flow-ref doc:name="sync-salesforce-orchestrator"
+			doc:id="de6661bb-190e-4f65-b8b4-f75da17854d7"
+			name="sync-salesforce-orchestrator" />
+		<logger level="INFO" doc:name="Logger" doc:id="5d5d9ca7-a2c0-49eb-b72d-76d93aaad9fe" />
+	</flow> [STUDIO] -->
+	<flow name="sync-invoices-to-salesforce"
+		doc:id="3d82fcf1-7ec8-4f51-8e1c-46a4ef10356e">
+		<scheduler doc:name="Scheduler"
+			doc:id="b60d4072-6583-4a42-9584-02c3e9ea76ef">
+			<scheduling-strategy>
+				<fixed-frequency timeUnit="DAYS"/>
+			</scheduling-strategy>
+		</scheduler>
+		<logger level="INFO" doc:name="Logger"
+			doc:id="4737c5e7-3b93-4637-89de-dbb9dc7fdcc2" />
+		<flow-ref doc:name="sync-sap-4shana-orchestrator"
+			doc:id="1e417ecd-82e5-4114-ad8a-c18afa35a5cc"
+			name="sync-sap-4shana-orchestrator" />
+		<logger level="INFO" doc:name="Logger1"
+			doc:id="2bc6f57f-9970-4615-b03d-fa89712768f7" />
+	</flow>
 </mule>

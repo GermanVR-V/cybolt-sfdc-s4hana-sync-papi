@@ -1,0 +1,55 @@
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="sync-sap-4shana-orchestrator"
+		doc:id="d38cd2c0-6679-4b6f-b98e-33efbdeb4c82">
+		<set-variable value="Ready To Sync" doc:name="Set Status" doc:id="968a8ea4-ea1c-4587-b4fa-e544290b0cb9" variableName="status" />
+		<flow-ref doc:name="get-4shana-invoices-to-sync-client"
+			doc:id="157d72b6-fa26-4b43-b4e5-f1d6a7473dbc"
+			name="get-4shana-invoices-to-sync-client" />
+		<foreach doc:name="For Each"
+			doc:id="8be70a5b-77f5-4546-ab7f-a87efb296c78">
+			<set-variable value="#[payload.invoice_id]"
+				doc:name="save Invoice Id"
+				doc:id="fc29f4d5-a876-4555-9b54-fe0d789b0e1b"
+				variableName="invoiceId" />
+			<try doc:name="Try" doc:id="080f832c-9123-4791-8d7a-32095306df8d">
+				<flow-ref doc:name="create-salesforce-invoice-client"
+					doc:id="cebcfe62-e59d-4dbe-8df7-6928d3a2e020"
+					name="create-salesforce-invoice-client" />
+				<set-variable value="true" doc:name="is success"
+					doc:id="7297a5d7-d235-4394-ae77-d779da0952bc"
+					variableName="success" />
+				<error-handler>
+					<on-error-continue enableNotifications="true"
+						logException="true" doc:name="On Error Continue"
+						doc:id="80fc76bb-1cbe-4fd6-9265-c2fe2f185b08">
+						<set-variable value="false" doc:name="not success"
+							doc:id="0fab84d7-f79c-47ac-b502-9d541d5068e7"
+							variableName="success" />
+						<logger level="INFO" doc:name="Fail"
+							doc:id="8bd57e70-51bf-4382-9ef5-3eb47e7b90f7"
+							message="Algo fallo intentando crear la orden de venta:  #[error.description]" />
+					</on-error-continue>
+				</error-handler>
+			</try>
+			<ee:transform doc:name="Set Status"
+				doc:id="dfc7f258-fe58-48ad-996d-2ffc6a9309f2">
+				<ee:message>
+					<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	integration_status: if(vars.success)  "Synced" else  "Failed"
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+			<flow-ref doc:name="update-4shana-invoice-status-client"
+				doc:id="9a16745f-c30e-46f3-9711-47a76c2fb2a7"
+				name="update-4shana-invoice-status-client" />
+		</foreach>
+	</sub-flow>
+</mule>

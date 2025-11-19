@@ -1,0 +1,37 @@
+<mule
+	xmlns:cybolt-saps4hanasapi="http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:logger="http://www.mulesoft.org/schema/mule/logger"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/logger http://www.mulesoft.org/schema/mule/logger/current/mule-logger.xsd
+http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi/current/mule-cybolt-saps4hanasapi.xsd">
+	<sub-flow name="get-4shana-invoices-to-sync-client">
+		<cybolt-saps4hanasapi:get-invoices
+			doc:name="Get invoices" doc:id="f14f085e-ae74-4585-a3e4-fc31cd7f02ac"
+			status="#[vars.status]" config-ref="Cybolt_SAP_S_4HANA_SAPI_Config" />
+		<logger level="INFO" message="Client subflow invoked" />
+	</sub-flow>
+	<sub-flow name="update-4shana-invoice-status-client"
+		doc:id="58b6ce1b-5114-4d89-abfc-1b31ccb58b54">
+		<cybolt-saps4hanasapi:update-invoice-by-id
+			doc:name="Update invoice by id"
+			doc:id="eca29ac2-6088-4aba-b70e-da47454933dd" id="#[vars.invoiceId]"
+			config-ref="Cybolt_SAP_S_4HANA_SAPI_Config" />
+		<logger level="INFO" doc:name="Logger"
+			doc:id="9e24c334-273d-4573-8053-79db5b0a581a"
+			message="Client subflow invoked" />
+	</sub-flow>
+	<sub-flow name="create-4shana-salesorder-client"
+		doc:id="8a9f494f-2b2f-4937-9090-ea04a18c2268">
+		<cybolt-saps4hanasapi:create-salesorder
+			doc:name="Create salesorder"
+			doc:id="3ea621b9-8ceb-491c-a9b6-e100c0f89d5a"
+			config-ref="Cybolt_SAP_S_4HANA_SAPI_Config" />
+		<logger level="INFO" doc:name="Logger"
+			doc:id="e5254153-08ab-40c2-877f-4f72dd2d512a"
+			message="Client subflow invoked" />
+	</sub-flow>
+</mule>

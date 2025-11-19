@@ -1,14 +1,30 @@
-<mule xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+<mule
+	xmlns:cybolt-saps4hanasapi="http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi"
+	xmlns:cybolt-salesforce-sapi="http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
 	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
 	xmlns="http://www.mulesoft.org/schema/mule/core"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi http://www.mulesoft.org/schema/mule/cybolt-salesforce-sapi/current/mule-cybolt-salesforce-sapi.xsd
+http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi http://www.mulesoft.org/schema/mule/cybolt-saps4hanasapi/current/mule-cybolt-saps4hanasapi.xsd">
 	<configuration-properties
 		file="config/${env}-config.yaml" />
-	<secure-properties:config
-		name="Secure_Properties_Config" doc:name="Secure Properties Config"
-		doc:id="8918e5a8-27cb-43b5-bfb7-c8cd37f2f969"
-		file="config/${env}-secure-config.yaml" key="${secret.key}" />
+	<cybolt-salesforce-sapi:config
+		name="Cybolt_Salesforce_SAPI_Config"
+		doc:name="Cybolt Salesforce SAPI Config"
+		doc:id="fb9b4c18-3cb4-4f31-aa07-1db1f4af2ee0"
+		property_host="${cybolt-salesforce-sapi.url}"
+		property_basePath="${cybolt-salesforce-sapi.basePath}" />
+	<cybolt-saps4hanasapi:config
+		name="Cybolt_SAP_S_4HANA_SAPI_Config"
+		doc:name="Cybolt SAP S/4HANA SAPI Config"
+		doc:id="c0004121-ffce-4e9b-848e-36ede57783e4"
+		property_host="${cybolt-sap-s4hana-sapi.url}"
+		property_basePath="${cybolt-sap-s4hana-sapi.basePath}" />
+	<configuration doc:name="Configuration"
+		doc:id="06b80981-7ef5-4189-918b-5ce8faeb98f9"
+		defaultErrorHandler-ref="global-error-handler" />
 
 </mule>
